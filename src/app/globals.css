@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* The 8 official LabGirls hues plus the official Off White, exactly as
+     documented in the brand style guide. Nothing below introduces a new
+     hue, and nothing in this file uses a gradient. */
+  --color-velvet-orchid: #662482;
+  --color-amethyst-smoke: #a37bb3;
+  --color-magenta-bloom: #d9486c;
+  --color-blush-rose: #dc6a7f;
+  --color-digital-blue: #2469ff;
+  --color-cornflower-blue: #7398e7;
+  --color-sunflower-gold: #edbf5c;
+  --color-jasmine: #fcdf8a;
+  --color-offwhite: #fdf4e0; /* the official "Off White" swatch */
+  --color-white: #ffffff;
+
+  /* Neutral text/ink — not a brand hue, just typographic infrastructure */
+  --color-ink: #1a1a1a;
+
+  /* A flat, literal mix of an official hue — a shade, never a gradient. */
+  --color-paper: #ffffff;
+  --color-velvet-orchid-press: color-mix(in srgb, var(--color-velvet-orchid) 82%, black);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-velvet-orchid: var(--color-velvet-orchid);
+  --color-amethyst-smoke: var(--color-amethyst-smoke);
+  --color-magenta-bloom: var(--color-magenta-bloom);
+  --color-blush-rose: var(--color-blush-rose);
+  --color-digital-blue: var(--color-digital-blue);
+  --color-cornflower-blue: var(--color-cornflower-blue);
+  --color-sunflower-gold: var(--color-sunflower-gold);
+  --color-jasmine: var(--color-jasmine);
+  --color-offwhite: var(--color-offwhite);
+  --color-white: var(--color-white);
+  --color-ink: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --color-velvet-orchid-press: var(--color-velvet-orchid-press);
+
+  --font-display: var(--font-bebas-neue);
+  --font-body: var(--font-jost);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Offsets anchor-scroll targets so content isn't hidden under the fixed header */
+[id] {
+  scroll-margin-top: 76px;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 4s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+.animate-node-pulse {
+  animation: node-pulse 2.4s ease-in-out infinite;
+}
+
+/* Scroll-reveal primitive — see components/Reveal.tsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-soft-pulse,
+  .animate-node-pulse {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
