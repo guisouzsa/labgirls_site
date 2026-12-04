@@ -125,3 +125,25 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Folha de caderno: pautas a cada 28px (= leading-7), alinhadas ao texto */
+.notebook-page {
+  background-color: #fff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgb(115 152 231 / 0.4) 27px,
+    rgb(115 152 231 / 0.4) 28px
+  );
+  background-position: 0 7px;
+}
+@media (min-width: 1024px) {
+  /* sombra da dobra central */
+  .notebook-page:first-child {
+    box-shadow: inset -28px 0 24px -22px rgb(0 0 0 / 0.16);
+  }
+  .notebook-page-right {
+    box-shadow: inset 28px 0 24px -22px rgb(0 0 0 / 0.16);
+  }
+}

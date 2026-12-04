@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { NodeDot } from "./decorative/NodeDot";
 import { Reveal } from "./Reveal";
 
@@ -6,6 +7,8 @@ export type TimelineItem = {
   title: string;
   text: string;
   accent: string;
+  /** Real project/brand logo, when one actually exists — never a placeholder. */
+  logo?: string;
 };
 
 function TimelineBody({
@@ -30,9 +33,15 @@ function TimelineBody({
           {item.year}
         </p>
       </div>
-      <h3 className="font-display mt-1 text-2xl tracking-wide text-ink">
-        {item.title}
-      </h3>
+      <div className={`mt-1 flex items-center gap-2.5 ${align === "right" ? "justify-end" : ""}`}>
+        {item.logo && align !== "right" && (
+          <Image src={item.logo} alt="" width={96} height={40} className="h-10 w-auto max-w-24 object-contain" />
+        )}
+        <h3 className="font-display text-2xl tracking-wide text-ink">{item.title}</h3>
+        {item.logo && align === "right" && (
+          <Image src={item.logo} alt="" width={96} height={40} className="h-10 w-auto max-w-24 object-contain" />
+        )}
+      </div>
       <p className="mt-2 max-w-md font-body text-[15px] leading-relaxed text-ink/65">
         {item.text}
       </p>

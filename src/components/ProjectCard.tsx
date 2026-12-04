@@ -88,18 +88,18 @@ export function ProjectCard({
     >
       {/* Solid identification band — no tint, no gradient */}
       <div
-        className={`flex items-center justify-between gap-3 ${t.featured ? "px-8 py-6" : "px-6 py-4"}`}
+        className={`flex flex-wrap items-center gap-x-3 gap-y-2 ${t.featured ? "px-5 py-5 sm:px-8 sm:py-6" : "px-5 py-4 sm:px-6"}`}
         style={{ backgroundColor: t.accent }}
       >
-        <div className="flex items-center gap-3">
-          <t.Motif size={t.featured ? 36 : 26} className="text-paper" />
+        <div className="flex min-w-0 items-center gap-3">
+          <t.Motif size={t.featured ? 32 : 26} className="shrink-0 text-paper" />
           <h3
-            className={`font-display tracking-wide text-paper ${t.featured ? "text-4xl" : "text-2xl"}`}
+            className={`font-display tracking-wide text-paper ${t.featured ? "text-[1.75rem] sm:text-4xl" : "text-xl sm:text-2xl"}`}
           >
             {name}
           </h3>
         </div>
-        <Badge variant="outlineOnDark" className="shrink-0 border-paper/50 text-paper">
+        <Badge variant="outlineOnDark" className="border-paper/50 text-paper">
           {t.badgeLabel}
         </Badge>
       </div>

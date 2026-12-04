@@ -2,27 +2,6 @@
 // Anything not confirmed is marked explicitly in the text itself —
 // never invent dates, statistics, awards, people, or images.
 
-export const facts = [
-  {
-    label: "Bolsistas",
-    value: "12",
-    detail: "Iniciação científica júnior, financiadas pelo edital CNPq 2025.",
-    accent: "#D9486C",
-  },
-  {
-    label: "Voluntárias",
-    value: "4",
-    detail: "Também atuam ativamente no grupo, sem bolsa.",
-    accent: "#2469FF",
-  },
-  {
-    label: "Onde",
-    value: "EEEP Jeová Costa Lima",
-    detail: "Russas (CE) — cursos técnicos de Desenvolvimento de Sistemas e Informática.",
-    accent: "#A37BB3",
-  },
-];
-
 export const whatWeDo = [
   {
     number: "01",
@@ -215,22 +194,25 @@ export const achievements = [
 
 export const timeline = [
   {
-    year: "Ano a confirmar",
+    year: "2025",
     title: "Criação do Lab Girls",
     text: "Uma equipe de alunas cria o Lab Girls dentro do Ceará Científico, hoje associado à EEEP Jeová Costa Lima.",
     accent: "#A37BB3",
+    logo: "/brand/logo-badge.png",
   },
   {
     year: "Ceará Científico 2024",
     title: "Alert Lily vence a etapa regional",
     text: "O Alert Lily nasceu como projeto independente; duas de suas integrantes entraram para o Lab Girls, e o projeto passou a fazer parte também do grupo. Vence a etapa regional do Ceará Científico 2024.",
     accent: "#D9486C",
+    logo: "/logos/alert-lily.png",
   },
   {
     year: "2025",
     title: "Alert Lily é apresentado em Brasília",
     text: "As duas integrantes também do Lab Girls vão a Brasília apresentar o Alert Lily na 5ª Semana Nacional da Educação Profissional e Tecnológica.",
     accent: "#DC6A7F",
+    logo: "/logos/alert-lily.png",
   },
   {
     year: "Ceará Científico 2025",
@@ -239,28 +221,32 @@ export const timeline = [
     accent: "#662482",
   },
   {
-    year: "2026 (data a confirmar)",
+    year: "2026",
     title: "Dia da TI reúne as turmas de TI",
     text: "Doze meninas do projeto organizam, da concepção à execução e sem financiamento externo, um dia inteiro de atividades para integrar as turmas de TI da escola: palestras com uma professora e universitárias da UFC, minicursos de audiovisual, programação e design, e um quiz e karaokê para encerrar. A experiência foi descrita pelas estudantes no relato \"Dia da TI: proposta de um modelo replicável de evento para integração de turmas e protagonismo feminino em cursos técnicos\".",
     accent: "#A37BB3",
+    logo: "/logos/dia-da-ti.png",
   },
   {
     year: "2026",
     title: "Pódio na Maratona Feminina de Programação",
     text: "Na categoria treineiro da Maratona Feminina de Programação (MFP), o pódio é composto inteiramente por meninas do projeto.",
     accent: "#2469FF",
+    logo: "/logos/mfp.png",
   },
   {
     year: "Ceará Científico 2026",
     title: "Votus vence a etapa regional",
     text: "A plataforma Votus vence a categoria de Robótica na etapa regional do Ceará Científico.",
     accent: "#2469FF",
+    logo: "/logos/votus-mascote.png",
   },
   {
     year: "Ceará Científico 2026",
     title: "Tribuna Feminina conquista o 2º lugar",
     text: "A pesquisa Tribuna Feminina conquista o 2º lugar na etapa regional do Ceará Científico.",
     accent: "#DC6A7F",
+    logo: "/logos/tribuna-feminina.png",
   },
 ];
 
@@ -269,11 +255,12 @@ export const team = [
   { name: "Ana Sophia Santiago Araújo", photo: "/team/ana-sophia-santiago-araujo.jpg" },
   { name: "Camila Vitória Lima da Silva", photo: "/team/camila-vitoria-lima-da-silva.jpg" },
   { name: "Clarice Rodrigues de Oliveira", photo: "/team/clarice-rodrigues-de-oliveira.jpg" },
+  { name: "Eduarda Santana dos Santos", photo: "/team/eduarda-santana-dos-santos.jpg" },
   { name: "Eva Lohane Costa Cordeiro", photo: "/team/eva-lohane-costa-cordeiro.jpg" },
   { name: "Iana Nogueira de Lima", photo: "/team/iana-nogueira-de-lima.jpg" },
   { name: "Isadora Lima Silva", photo: "/team/isadora-lima-silva.jpg" },
   { name: "Larissa Félix de Lima", photo: "/team/larissa-felix-de-lima.jpg" },
-  { name: "Maria Eduarda Andrade Araújo", photo: "/team/maria-eduarda-andrade-araujo.jpg" },
+  { name: "Maria Eduarda Andrade Araújo", photo: "/team/maria-eduarda-andrade-araujo.jpeg" },
   { name: "Maria Eduarda Cavalcante Eduardo", photo: "/team/maria-eduarda-cavalcante-eduardo.jpg" },
   { name: "Marianne Moreira Lima", photo: "/team/marianne-moreira-lima.jpg" },
   { name: "Maryana de Freitas Leite", photo: "/team/maryana-de-freitas-leite.jpg" },

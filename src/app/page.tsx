@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -10,6 +11,7 @@ import { Timeline } from "@/components/Timeline";
 import { HeroPanel } from "@/components/decorative/HeroPanel";
 import { SectionJoint } from "@/components/decorative/SectionJoint";
 import { HalftoneBurst } from "@/components/decorative/HalftoneBurst";
+import { PinIcon, GroupIcon, LaptopIcon, CapIcon } from "@/components/decorative/SobreIcons";
 import { Star, Sparkle } from "@/components/decorative/Star";
 import {
   SocialMark,
@@ -21,7 +23,6 @@ import {
   ArticleMark,
 } from "@/components/decorative/ActivityMarks";
 import {
-  facts,
   whatWeDo,
   network,
   projects,
@@ -126,26 +127,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FACTS STRIP */}
-      <section className="border-y border-ink/8 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 sm:grid-cols-3">
-          {facts.map((f, i) => (
-            <Reveal key={f.value + f.label} delay={i * 80}>
-              <p
-                className="font-body text-xs font-semibold tracking-[0.2em] uppercase"
-                style={{ color: f.accent }}
-              >
-                {f.label}
-              </p>
-              <p className="font-display mt-2 text-3xl tracking-wide text-ink">
-                {f.value}
-              </p>
-              <p className="mt-1 font-body text-sm text-ink/60">{f.detail}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* 01 — SOBRE (inclui "Por que isso importa" como bloco de destaque) */}
       <SectionJoint color="#D9486C" />
       <section id="sobre" className="bg-offwhite py-20 sm:py-28">
@@ -160,90 +141,153 @@ export default function Home() {
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-            <div>
-              <Reveal delay={100}>
-                <p className="font-body text-xl leading-relaxed text-ink/80">
-                  Somos estudantes da EEEP Jeová Costa Lima, em Russas (CE).
-                  Hoje o grupo tem{" "}
-                  <span className="font-display text-2xl text-velvet-orchid">12</span>{" "}
-                  bolsistas e{" "}
-                  <span className="font-display text-2xl text-digital-blue">4</span>{" "}
-                  voluntárias, dos cursos técnicos de{" "}
-                  <strong className="font-semibold text-ink">
-                    Desenvolvimento de Sistemas
-                  </strong>{" "}
-                  e <strong className="font-semibold text-ink">Informática</strong>,
-                  com alunas dos três anos do ensino médio.
-                </p>
-              </Reveal>
+          {/* Cards — cada ideia com o seu elemento visual do style guide */}
+          <div className="mt-12 grid gap-5 md:grid-cols-6">
+            <Reveal delay={60} className="md:col-span-3">
+              <div className="flex h-full items-start gap-5 border border-ink/10 bg-white p-7">
+                <PinIcon />
+                <div>
+                  <p className="font-body text-xs font-semibold tracking-[0.2em] text-magenta-bloom uppercase">
+                    Onde estamos
+                  </p>
+                  <h3 className="mt-1 font-display text-3xl tracking-wide text-ink">
+                    EEEP Jeová Costa Lima
+                  </h3>
+                  <p className="mt-1 font-body text-lg text-ink/70">Russas (CE)</p>
+                </div>
+              </div>
+            </Reveal>
 
-              <Reveal delay={160}>
-                <p className="mt-6 max-w-xl border-l-2 border-velvet-orchid pl-5 font-body text-lg leading-relaxed text-ink/70 italic">
+            <Reveal delay={120} className="md:col-span-3">
+              <div className="flex h-full items-start gap-5 border border-ink/10 bg-white p-7">
+                <GroupIcon />
+                <div>
+                  <p className="font-body text-xs font-semibold tracking-[0.2em] text-velvet-orchid uppercase">
+                    O grupo hoje
+                  </p>
+                  <p className="mt-1 font-body text-lg leading-snug text-ink/80">
+                    <span className="font-display text-4xl text-velvet-orchid">12</span>{" "}
+                    bolsistas e{" "}
+                    <span className="font-display text-4xl text-digital-blue">4</span>{" "}
+                    voluntárias
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={180} className="md:col-span-3">
+              <div className="flex h-full items-start gap-5 border border-ink/10 bg-white p-7">
+                <LaptopIcon />
+                <div>
+                  <p className="font-body text-xs font-semibold tracking-[0.2em] text-digital-blue uppercase">
+                    Cursos técnicos
+                  </p>
+                  <p className="mt-2 font-body text-lg leading-relaxed text-ink/80">
+                    <strong className="font-semibold text-ink">Desenvolvimento de Sistemas</strong>,{" "}
+                    <strong className="font-semibold text-ink">Informática</strong> e{" "}
+                    <strong className="font-semibold text-ink">Inteligência Artificial</strong>.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={240} className="md:col-span-3">
+              <div className="flex h-full items-start gap-5 border border-ink/10 bg-white p-7">
+                <CapIcon />
+                <div>
+                  <p className="font-body text-xs font-semibold tracking-[0.2em] text-amethyst-smoke uppercase">
+                    Alunas dos três anos
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {["1º ano", "2º ano", "3º ano"].map((ano) => (
+                      <span
+                        key={ano}
+                        className="border border-amethyst-smoke px-3 py-1 font-body text-sm font-semibold text-velvet-orchid"
+                      >
+                        {ano} do ensino médio
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={300} className="md:col-span-6">
+              <div className="relative flex h-full flex-col gap-6 overflow-hidden bg-velvet-orchid p-7 sm:flex-row sm:items-center sm:p-9">
+                <span className="relative shrink-0 self-center sm:self-auto">
+                  <Image
+                    src="/brand/logo-badge.png"
+                    alt="Mão com unhas pintadas digitando em um notebook — símbolo do Lab Girls"
+                    width={120}
+                    height={120}
+                    className="h-28 w-28 sm:h-32 sm:w-32"
+                  />
+                  <Sparkle className="absolute -top-2 -right-3 h-7 w-7 text-sunflower-gold" />
+                  <Sparkle className="absolute -bottom-1 -left-3 h-5 w-5 text-offwhite" />
+                </span>
+                <p className="relative font-body text-xl leading-relaxed text-offwhite italic sm:text-2xl">
                   Aqui, as meninas não só aprendem tecnologia: elas pesquisam,
                   criam projetos, competem, apresentam trabalhos e ocupam
                   espaços onde nem sempre se sentiram convidadas.
                 </p>
-              </Reveal>
-
-              <Reveal delay={200}>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {["1º ano", "2º ano", "3º ano"].map((ano) => (
-                    <span
-                      key={ano}
-                      className="border border-amethyst-smoke px-4 py-2 font-body text-sm font-semibold text-velvet-orchid"
-                    >
-                      {ano} do ensino médio
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
-
-            <Reveal delay={140}>
-              <div className="relative overflow-hidden border-l-2 border-velvet-orchid bg-white p-7">
-                <HalftoneBurst color="#662482" size={120} className="pointer-events-none absolute right-0 top-0 opacity-60" />
-                <p className="font-body text-xs font-semibold tracking-[0.2em] text-velvet-orchid uppercase">
-                  Por que isso importa
-                </p>
-
-                <div className="relative mt-4 flex items-center gap-4">
-                  <div>
-                    <p className="font-display text-4xl tracking-wide text-velvet-orchid">44,7%</p>
-                    <p className="font-body text-[11px] leading-tight text-ink/50">
-                      das alunas no técnico em TI (2016–2022)
-                    </p>
-                  </div>
-                  <span className="font-display text-2xl text-ink/25">→</span>
-                  <div>
-                    <p className="font-display text-4xl tracking-wide text-digital-blue">17,4%</p>
-                    <p className="font-body text-[11px] leading-tight text-ink/50">
-                      na graduação da área
-                    </p>
-                  </div>
-                </div>
-
-                <p className="relative mt-4 font-body text-sm leading-relaxed text-ink/70">
-                  Um mapeamento no Ceará mostrou essa queda, que acontece
-                  justamente na passagem da escola técnica para a
-                  universidade. Entre os fatores, está a falta de senso de
-                  pertencimento: estereótipos de gênero e pouco estímulo desde
-                  cedo fazem muitas meninas não se enxergarem em um ambiente
-                  majoritariamente masculino.
-                </p>
-                <p className="relative mt-4 font-body text-sm leading-relaxed text-ink/70">
-                  O Lab Girls atua justamente nesse ponto: criar referências,
-                  comunidade e oportunidades reais para que as meninas se
-                  vejam como cientistas, programadoras e criadoras de
-                  tecnologia.
-                </p>
-                <p className="relative mt-4 font-body text-xs text-ink/40">
-                  Fonte: Mesquita et al. (2025), Anais do Women in Information
-                  Technology (WIT/SBC).
-                </p>
+                <Sparkle className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 text-amethyst-smoke/50" />
               </div>
             </Reveal>
           </div>
+
+          {/* "Por que isso importa" — caderno aberto, texto alinhado às pautas */}
+          <Reveal delay={140}>
+            <div className="mt-14 rounded-md bg-velvet-orchid p-2 shadow-[0_10px_0_0_rgba(102,36,130,0.18)] sm:p-3">
+              <div className="grid overflow-hidden rounded-sm bg-white lg:grid-cols-2">
+                {/* página esquerda */}
+                <div className="notebook-page relative px-6 pt-7 pb-7 sm:px-10 lg:pr-12">
+                  <div className="mb-7 flex h-7 w-fit items-center rounded-md border border-velvet-orchid/30 bg-white px-3">
+                    <p className="font-body text-xs leading-none font-semibold tracking-[0.2em] text-velvet-orchid uppercase">
+                      Por que isso importa
+                    </p>
+                  </div>
+                  <div className="flex h-28 items-start gap-4">
+                    <div>
+                      <p className="font-display text-5xl leading-[56px] tracking-wide text-velvet-orchid">44,7%</p>
+                      <p className="font-body text-xs leading-7 text-ink/55">
+                        das alunas no técnico em TI (2016–2022)
+                      </p>
+                    </div>
+                    <span className="font-display text-3xl leading-[56px] text-ink/30">→</span>
+                    <div>
+                      <p className="font-display text-5xl leading-[56px] tracking-wide text-digital-blue">17,4%</p>
+                      <p className="font-body text-xs leading-7 text-ink/55">
+                        na graduação da área
+                      </p>
+                    </div>
+                  </div>
+                  <p className="font-body text-base leading-7 text-ink/75">
+                    Um mapeamento no Ceará mostrou essa queda, que acontece
+                    justamente na passagem da escola técnica para a
+                    universidade. Entre os fatores, está a falta de senso de
+                    pertencimento: estereótipos de gênero e pouco estímulo desde
+                    cedo fazem muitas meninas não se enxergarem em um ambiente
+                    majoritariamente masculino.
+                  </p>
+                </div>
+
+                {/* página direita */}
+                <div className="notebook-page notebook-page-right relative px-6 pt-7 pb-7 sm:px-10 lg:pl-12">
+                  <div className="mb-7 hidden h-7 lg:block" />
+                  <p className="font-body text-base leading-7 text-ink/75 lg:mt-28">
+                    O Lab Girls atua justamente nesse ponto: criar referências,
+                    comunidade e oportunidades reais para que as meninas se
+                    vejam como cientistas, programadoras e criadoras de
+                    tecnologia.
+                  </p>
+                  <p className="mt-7 font-body text-xs leading-7 text-ink/50">
+                    Fonte: Mesquita et al. (2025), Anais do Women in Information
+                    Technology (WIT/SBC).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
