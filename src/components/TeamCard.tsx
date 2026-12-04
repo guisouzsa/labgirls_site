@@ -34,25 +34,13 @@ function LinkChip({
   accent: string;
   children: React.ReactNode;
 }) {
-  const fill = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
-    e.currentTarget.style.backgroundColor = accent;
-    e.currentTarget.style.color = "#fff";
-  };
-  const clear = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
-    e.currentTarget.style.backgroundColor = "transparent";
-    e.currentTarget.style.color = accent;
-  };
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 border px-2.5 py-1 font-body text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-      style={{ borderColor: accent, color: accent }}
-      onMouseEnter={fill}
-      onFocus={fill}
-      onMouseLeave={clear}
-      onBlur={clear}
+      className="inline-flex items-center gap-1.5 border px-2.5 py-1 font-body text-xs font-semibold transition-colors hover:bg-(--chip) hover:text-white focus-visible:bg-(--chip) focus-visible:text-white focus-visible:outline-none"
+      style={{ borderColor: accent, color: accent, "--chip": accent } as React.CSSProperties}
     >
       {children}
       {label}
