@@ -422,7 +422,7 @@ export default function Home() {
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((member, i) => (
               <Reveal key={member.name} delay={i * 60}>
-                <TeamCard index={i} name={member.name} photo={member.photo} />
+                <TeamCard index={i} {...member} />
               </Reveal>
             ))}
           </div>
